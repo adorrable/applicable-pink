@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BlueHarvest Aquatics — Sustainable Fish Farming, Calabar</title>
+  <meta name="description" content="Eco-friendly fish farming in Calabar, Nigeria. Fresh seafood, aquaculture consulting, and farm tours." />
+  <style>
+    :root {
+      --bg: #f7fbfa;
+      --white: #ffffff;
+      --blue: #0b5a8a;
+      --green: #2e8b57;
+      --green-soft: #a8d5b2;
+      --text: #1f2a2f;
+      --muted: #57656d;
+      --shadow: 0 6px 18px rgba(0,0,0,.08);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    /* Layout */
+    header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); border-bottom: 1px solid #e6eef4; backdrop-filter: saturate(1.2) blur(6px); }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; color: #0b2a3a; }
+    .logo { width: 40px; height: 40px; border-radius: 9px; background: linear-gradient(135deg, #0b6aa8, #2ac46e); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; }
+    .nav-items { display: flex; gap: 12px; }
+    .nav-btn { border: none; background: transparent; padding: 8px 12px; border-radius: 8px; color: #1b3a4b; font-weight: 700; cursor: default; }
+
+    /* Improve clickability for anchors as nav items */
+    .nav-btn[role="link"] { cursor: pointer; }
+
+    /* Hero */
+    .hero { position: relative; min-height: 68vh; color: #fff; display: grid; align-items: center; }
+    .hero .bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75); }
+    .hero-content { position: relative; z-index: 2; padding: 64px 0; }
+    .tagline {
+      font-size: clamp(20px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: .3px;
+      text-shadow: 0 2px 6px rgba(0,0,0,.25);
+    }
+    .hero-title { font-size: clamp(28px, 6vw, 58px); font-weight: 900; margin: 10px 0 6px; text-shadow: 0 2px 8px rgba(0,0,0,.25); }
+    .sub { font-size: 16px; color: rgba(255,255,255,.95); max-width: 760px; }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section-title { font-size: 28px; margin: 0 0 8px; color: #083a3a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .card-img { height: 180px; object-fit: cover; }
+    .card-content { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card-title { font-weight: 800; font-size: 18px; color: #0b2a3a; }
+    .card-text { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .pill { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #e8f5f0; color: #0b7a61; font-weight: 700; font-size: 12px; }
+    .cta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { padding: 10px 14px; border-radius: 8px; border: none; font-weight: 700; cursor: default; }
+    .btn.primary { background: #0a7a61; color: #fff; }
+    .btn.ghost { background: transparent; border: 2px solid #0a7a61; color: #0a7a61; }
+    .link-cta { display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; background: #0a7a61; color: #fff; border-radius: 8px; font-weight: 700; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center; }
+    .about p { line-height: 1.6; color: var(--text); }
+    .about img { width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow); }
+
+    /* Testimonials */
+    .testi { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .quote { background: #fff; border-radius: 12px; padding: 14px; border-left: 4px solid #2d8a6a; min-height: 120px; }
+    .stars { color: #f2b01e; font-size: 14px; }
+    .author { font-weight: 600; font-size: 13px; color: #234; margin-top: 6px; }
+
+    /* Contact */
+    .contact { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+    /* Footer */
+    footer { padding: 20px 0; text-align: center; color: #5f6e74; font-size: 13px; }
+
+    /* Floating WhatsApp button */
+    .float-wa { position: fixed; right: 20px; bottom: 20px; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: inline-flex; align-items: center; justify-content: center; z-index: 999; box-shadow: 0 6px 16px rgba(0,0,0,.15); text-align: center; }
+    .float-wa:hover { transform: translateY(-2px); transition: transform .2s; color: #fff; }
+    .float-wa svg { width: 28px; height: 28px; }
+
+    @media (max-width: 900px) {
+      .about { grid-template-columns: 1fr; }
+      .hero { min-height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container"> 
+      <div class="nav" aria-label="Main Navigation">
+        <div class="brand" aria-label="BlueHarvest Aquatics logo">
+          <div class="logo" aria-label="Brand Logo">BH</div>
+          <div>
+            <div style="font-weight:800; font-size:15px; letter-spacing:.5px;">BlueHarvest Aquatics</div>
+            <div style="font-size:12px; color:#4b5a60;">Sustainable Fish Farming • Calabar</div>
+          </div>
+        </div>
+        <nav class="nav-items" aria-label="Main Navigation">
+          <button class="nav-btn" aria-label="Navigate to About section">About</button>
+          <button class="nav-btn" aria-label="Navigate to Our Fish section">Our Fish</button>
+          <!-- Tours now links to the Farm Tours section on this page -->
+          <a class="nav-btn" href="#farm-tours" aria-label="Navigate to Farm Tours section">Tours</a>
+          <button class="nav-btn" aria-label="Navigate to Contact section">Contact</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Hero">
+    <img class="bg" src="https://im.runware.ai/image/ws/2/ii/31bbc992-aff3-48f5-afc3-b8ad9475edbf.jpg" alt="Calabar coastal waters representing sustainable aquaculture" />
+    <div class="hero-content container" style="position:relative; z-index:2;">
+      <div class="tagline" style="background: rgba(0,0,0,.25); padding: 12px 16px; border-radius: 8px; display: inline-block;">
+        From Calabar Waters to Your Table — Fresh, Clean, Sustainable.
+      </div>
+      <h1 class="hero-title" style="margin: 14px 0 6px; color: #fff;">BlueHarvest Aquatics</h1>
+      <p class="sub" style="color:#eafaf7; max-width: 760px; font-size: 16px;">Eco-friendly fish farming, fresh seafood, and expert aquaculture consulting. Proudly serving Calabar and beyond with sustainable, transparent practices.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Our fish offerings">
+    <div class="container">
+      <h2 class="section-title">Our Fish</h2>
+      <div class="grid" role="list">
+        <div class="card" role="listitem">
+          <img class="card-img" src="https://im.runware.ai/image/ws/2/ii/308ec564-641b-4cd5-bf53-d2151c021abb.jpg" alt="Fresh catfish on a board with herbs" />
+          <div class="card-content">
+            <div class="card-title">Catfish</div>
+            <div class="card-text">Quality assured with HACCP-inspired hygiene standards. Fresh, locally sourced, farm-to-table reliability for retailers and bulk buyers.</div>
+            <div class="pill" aria-label="Catfish quality">Fresh, Local & Safe</div>
+            <div class="cta-row" style="margin-top:6px;">
+              <button class="btn ghost" aria-label="Order Now Catfish (non-functional)">Order Now</button>
+              <a class="link-cta" href="https://wa.me/2348030000000?text=I%20would%20like%20to%20order%20BlueHarvest%20Catfish" target="_blank" rel="noopener">WhatsApp Bulk Order</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" role="listitem">
+          <img class="card-img" src="https://im.runware.ai/image/ws/2/ii/12f787f5-1b28-46c6-ab9b-978acf9ac7f5.jpg" alt="Tilapia fillets displayed with greens" />
+          <div class="card-content">
+            <div class="card-title">Tilapia</div>
+            <div class="card-text">Consistent supply, rigorous water quality management, and traceable sourcing for schools, markets, and restaurants.</div>
+            <div class="pill" aria-label="Tilapia quality">Sustainable & Traceable</div>
+            <div class="cta-row" style="margin-top:6px;">
+              <button class="btn ghost" aria-label="Order Now Tilapia (non-functional)">Order Now</button>
+              <a class="link-cta" href="https://wa.me/2348030000000?text=I%20would%20like%20to%20order%20BlueHarvest%20Tilapia" target="_blank" rel="noopener">WhatsApp Bulk Order</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" role="listitem">
+          <img class="card-img" src="https://im.runware.ai/image/ws/2/ii/e077f388-9380-4ea8-9c79-2b221bc79953.jpg" alt="Shrimp on ice with lemon and herbs" />
+          <div class="card-content">
+            <div class="card-title">Shrimp</div>
+            <div class="card-text">Premium shellfish selection with stringent quality checks for both retail and hospitality clients.</div>
+            <div class="pill" aria-label="Shrimp quality">Premium Seafood</div>
+            <div class="cta-row" style="margin-top:6px;">
+              <button class="btn ghost" aria-label="Order Now Shrimp (non-functional)">Order Now</button>
+              <a class="link-cta" href="https://wa.me/2348030000000?text=I%20would%20like%20to%20order%20BlueHarvest%20Shrimp" target="_blank" rel="noopener">WhatsApp Bulk Order</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="About Us">
+    <div class="container about">
+      <div>
+        <span class="pill" style="background:#eaf7f0; color:#0b7a61;">Coast & Community</span>
+        <h2 class="section-title" style="margin-top:6px;">About Us</h2>
+        <p>BlueHarvest Aquatics is a Calabar-based venture committed to food security through sustainable aquaculture. Our team blends local knowledge with modern farming practices to deliver fresh, safe seafood while protecting coastal ecosystems for future generations.</p>
+        <p>Our mission: empower communities with responsible farming, transparent supply, and consulting expertise to grow the aquaculture sector in Nigeria and West Africa.</p>
+      </div>
+      <div>
+        <img src="https://im.runware.ai/image/ws/2/ii/8a033c9c-651e-4ea2-92a5-e462c440feb5.jpg" alt="Farm tour and sustainable aquaculture operations near Calabar" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Farm Tours" id="farm-tours">
+    <div class="container" style="text-align:left;">
+      <h2 class="section-title" style="margin-bottom:6px;">Farm Tours</h2>
+      <p>Educators, investors, and aquaculture enthusiasts are welcome to visit BlueHarvest to see our eco-friendly farming practices in action. Learn about our water recapture systems, fish health monitoring, and community partnerships.</p>
+      <div class="cta-row" style="margin-top:8px;">
+        <button class="btn ghost" aria-label="Request a Farm Tour (non-functional)">Request a Tour</button>
+        <a class="link-cta" href="https://wa.me/2348030000000?text=I%20would%20like%20to%20book%20a%20farm%20tour" target="_blank" rel="noopener">WhatsApp Tour Booking</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Testimonials">
+    <div class="container" style="text-align:left;">
+      <h2 class="section-title" style="margin-bottom:6px;">What customers say</h2>
+      <div class="testi" role="list">
+        <div class="quote" role="listitem">
+          <div class="stars" aria-label="Rating five stars">⭐⭐⭐⭐⭐</div>
+          <div>“BlueHarvest Aquatics delivers the freshest catfish I’ve ever bought! Their commitment to quality and hygiene is unmatched.”</div>
+          <div class="author">— Ngozi E., Calabar</div>
+        </div>
+        <div class="quote" role="listitem">
+          <div class="stars" aria-label="Rating five stars">⭐⭐⭐⭐⭐</div>
+          <div>“We’ve partnered with BlueHarvest for two years now. Reliable supply, excellent service, and they truly care about sustainability.”</div>
+          <div class="author">— Tunde A., Restaurant Owner (Lagos)</div>
+        </div>
+        <div class="quote" role="listitem">
+          <div class="stars" aria-label="Rating four stars">⭐⭐⭐⭐</div>
+          <div>“Visited their farm — impressive operations and friendly staff. You can tell they’re passionate about aquaculture.”</div>
+          <div class="author">— Amara O., Agribusiness Consultant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Contact">
+    <div class="container contact" style="text-align:left;">
+      <h2 class="section-title" style="margin-bottom:6px;">Contact</h2>
+      <p>Bulk orders or inquiries: reach us via WhatsApp or send an email.</p>
+      <div class="cta-row" style="gap:12px;">
+        <a class="link-cta" href="https://wa.me/2348030000000?text=Bulk%20inquiry%20for%20BlueHarvest%20Aquatics" target="_blank" rel="noopener" aria-label="WhatsApp Bulk Inquiry">WhatsApp</a>
+        <a class="link-cta" href="mailto:bulk@blueharvest.aquatics" aria-label="Email for bulk inquiries">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" aria-label="Footer">
+    <div class="container" style="margin-bottom:6px;">
+      made with ❤️ by adorrable.dev
+    </div>
+    <div class="container" style="font-size:12px; color:#6a7a80;">
+      Calabar, Nigeria • 123 Ocean Street, Ibom Industrial Park
+    </div>
+  </footer>
+
+  <a href="https://wa.me/2348030000000" class="float-wa" aria-label="Chat with BlueHarvest on WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="white" aria-label="WhatsApp icon" width="28" height="28">
+      <path d="M20.5 3a7.5 7.5 0 0 1 0 15c-2.4 0-4.5-.9-6.2-2.1l-3.6 1a1 1 0 0 1-1.2-1l.2-3.9A7.5 7.5 0 1 1 20.5 3Zm-8.5 6.5c-1.9 0-3.6 1-4.6 2.5a1 1 0 0 0 0 1.4l1.2 1.2-1.1 2.9a1 1 0 0 0 1.2 1.2l2.3-.5a7 7 0 0 0 4.9-4.9l-.4-2.2a1 1 0 0 0-1-1z" />
+    </svg>
+  </a>
+
+  <script>
+    // Purely presentational: no navigation actions required.
+  </script>
+</body>
+</html>
